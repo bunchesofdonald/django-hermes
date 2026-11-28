@@ -87,6 +87,14 @@ class PostTestCase(HermesTestCase):
         self.post1.save()
         self.assertEqual(expected, self.post1.reading_time)
 
+    def test_reading_time_short_body_and_null_summary(self):
+        """A short post with a null summary should still return 1 minute as an int"""
+        self.post1.summary = None
+        self.post1.body = "just a few words"
+        self.post1.save()
+        self.assertEqual(1, self.post1.reading_time)
+        self.assertIsInstance(self.post1.reading_time, int)
+
 
 class PostQuerySetTestCase(HermesTestCase):
     def test_by(self):
