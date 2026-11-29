@@ -208,7 +208,9 @@ class Post(TimestampedModel):
 
     @property
     def reading_time(self):
-        time = (self.summary.count(' ') + self.body.count(' ')) / 300
+        summary = self.summary or ''
+        body = self.body or ''
+        time = (summary.count(' ') + body.count(' ')) // 300
         if time == 0:
             time = 1
         return time
